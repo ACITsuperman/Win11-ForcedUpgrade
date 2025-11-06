@@ -661,38 +661,63 @@ if (-not (Grant-MoSetupSafeAcl)) {
     return
 }
 
-# FIX: Pre-create RegBackup key with permissive ACLs so Setup360 mitigation can successfully delete it
-# Setup360 mitigation tries to delete RegBackup as cleanup, but fails with 0x80070522 if key does not exist
-Write-Log "Pre-creating MoSetup\RegBackup key with permissive ACLs for Setup360 mitigation..."
+# FIX: Ensure RegBackup key does NOT exist - Setup360 mitigation needs to delete it, and fails if it has wrong permissions
+# Instead of pre-creating it, we DELETE it and ensure the parent key allows unrestricted subkey deletion
+Write-Log "Ensuring MoSetup\RegBackup does NOT exist (Setup360 mitigation will fail if present with wrong ACLs)..."
 $regBackupPath = 'HKLM:\SYSTEM\Setup\MoSetup\RegBackup'
 try {
-    # Remove if somehow exists from previous failed attempt
-    Remove-Item $regBackupPath -Recurse -Force -ErrorAction SilentlyContinue
-    
-    # Create fresh with full permissions
-    New-Item $regBackupPath -Force | Out-Null
-    
-    $acl = Get-Acl $regBackupPath
-    $system = New-Object System.Security.Principal.NTAccount('NT AUTHORITY','SYSTEM')
-    $admin = New-Object System.Security.Principal.NTAccount('BUILTIN','Administrators')
-    
-    # Set owner to SYSTEM
-    $acl.SetOwner($system)
-    
-    # Remove protection and allow inheritance from parent
-    $acl.SetAccessRuleProtection($false, $true)
-    
-    # Give SYSTEM and Admins full control
-    $rule1 = New-Object System.Security.AccessControl.RegistryAccessRule($system, 'FullControl', 'ContainerInherit', 'None', 'Allow')
-    $rule2 = New-Object System.Security.AccessControl.RegistryAccessRule($admin, 'FullControl', 'ContainerInherit', 'None', 'Allow')
-    
-    $acl.SetAccessRule($rule1)
-    $acl.SetAccessRule($rule2)
-    Set-Acl $regBackupPath $acl
-    
-    Write-Log "RegBackup key pre-created successfully - Setup360 mitigation can now delete it."
+    # Aggressively remove if exists
+    if (Test-Path $regBackupPath) {
+        try {
+            # Try direct delete first
+            Remove-Item $regBackupPath -Recurse -Force -ErrorAction Stop
+            Write-Log "Deleted existing RegBackup key."
+        } catch {
+            # If delete fails, take ownership and try again
+            Write-Log "RegBackup delete failed; attempting ownership takeover..."
+            $acl = Get-Acl $regBackupPath
+            $system = New-Object System.Security.Principal.NTAccount('NT AUTHORITY','SYSTEM')
+            $acl.SetOwner($system)
+            Set-Acl $regBackupPath $acl
+
+            # Grant full control to SYSTEM
+            $acl = Get-Acl $regBackupPath
+            $rule = New-Object System.Security.AccessControl.RegistryAccessRule(
+                $system,
+                [System.Security.AccessControl.RegistryRights]::FullControl,
+                [System.Security.AccessControl.InheritanceFlags]::ContainerInherit,
+                [System.Security.AccessControl.PropagationFlags]::None,
+                [System.Security.AccessControl.AccessControlType]::Allow)
+            $acl.SetAccessRule($rule)
+            Set-Acl $regBackupPath $acl
+
+            Remove-Item $regBackupPath -Recurse -Force -ErrorAction Stop
+            Write-Log "Deleted RegBackup after ownership/ACL repair."
+        }
+    } else {
+        Write-Log "RegBackup key does not exist (good - Setup360 will create/delete it as needed)."
+    }
+
+    # Ensure parent MoSetup key allows unrestricted subkey creation/deletion by TrustedInstaller
+    # This is critical - Setup runs as TrustedInstaller, not SYSTEM
+    $moSetupPath = 'HKLM:\SYSTEM\Setup\MoSetup'
+    $acl = Get-Acl $moSetupPath
+
+    # Add TrustedInstaller with full control
+    $trustedInstaller = New-Object System.Security.Principal.NTAccount('NT SERVICE\TrustedInstaller')
+    $rule = New-Object System.Security.AccessControl.RegistryAccessRule(
+        $trustedInstaller,
+        [System.Security.AccessControl.RegistryRights]::FullControl,
+        [System.Security.AccessControl.InheritanceFlags]::ContainerInherit,
+        [System.Security.AccessControl.PropagationFlags]::None,
+        [System.Security.AccessControl.AccessControlType]::Allow)
+    $acl.AddAccessRule($rule)
+    Set-Acl $moSetupPath $acl
+
+    Write-Log "MoSetup key configured: RegBackup deleted, TrustedInstaller granted full control on parent."
 } catch {
-    Write-Log "WARNING: Could not pre-create RegBackup key: $($_.Exception.Message) - continuing anyway..."
+    Write-Log "WARNING: Could not configure RegBackup deletion: $($_.Exception.Message)"
+    Write-Log "If upgrade fails with 0x80070522, disable SentinelOne registry protection and retry."
 }
 
 Write-Log "Launching setup.exe (SetupConfig.ini will be auto-discovered from WSUS location)"
