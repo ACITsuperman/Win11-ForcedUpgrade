@@ -1,0 +1,15 @@
+﻿2025-11-06 14:33:28, Error                 MOUPG  CMitigationManager::ProcessRegistryOperation(1909): Result = 0x80070522
+2025-11-06 14:33:28, Error                 MOUPG  CMitigationManager::ProcessMitigation(1798): Result = 0x80070522
+2025-11-06 14:33:48, Error                        CDeploymentSession::IsRangeRequestSupported(4718): Result = 0x80040154
+2025-11-06 14:33:48, Error                        IsRangeRequestSupported failed with: [80040154 [Error,Facility=FACILITY_ITF,Code=340 (0x0154)]]. Setting RangeRequestSupported to FALSE
+2025-11-06 14:33:53, Error                 MOUPG  CDlpActionImpl<class CDlpErrorImpl<class CDlpObjectInternalImpl<class CUnknownImpl<class IMoSetupDlpAction> > > >::Suspend(1291): Result = 0xC1800104[gle=0x00000002]
+2025-11-06 14:33:53, Error                 MOUPG  CDlpTask::CheckUserInterruptEx(3094): Result = 0x800704D3
+2025-11-06 14:33:53, Error                 MOUPG  CDlpTask::CheckUserInterrupt(3147): Result = 0x800704D3
+2025-11-06 14:33:53, Error                 MOUPG  CSetupManager::ExecuteInstallMode(1150): Result = 0x800705BB
+2025-11-06 14:33:53, Error                 MOUPG  CSetupManager::ExecuteDownlevelMode(684): Result = 0x800705BB
+2025-11-06 14:33:53, Error                 MOUPG  CSetupManager::Execute(389): Result = 0x800705BB[gle=0x0000007f]
+2025-11-06 14:33:53, Error                 MOUPG  CSetupHost::Execute(563): Result = 0x800705BB[gle=0x0000007f]
+2025-11-06 14:33:59, Error                 CONX   hwreqchk: ERROR,Windows::Compat::HardwareRequirements::HardwareRequirementSettings::IsMeteredConnection,29,Failed to get NetworkCostType assuming metered network [0x80004005].
+
+2025-11-06 14:34:02, Error                 CONX   Windows::Compat::Appraiser::RegistryMarkerOutputter::InitializeIndicatorsToRemoveDuplicates (465):   Failed to find list table of indicators to remove duplicates, swallowing: [0x80070490].[gle=0x80070490]
+2025-11-06 14:34:02, Error                 CONX   Windows::Compat::Appraiser::RegistryMarkerOutputter::Initialize (348):   Failed to initialize indicators to remove duplicates, swallowing: [0x80070490].[gle=0x80070490]

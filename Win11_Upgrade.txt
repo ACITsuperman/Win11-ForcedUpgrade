@@ -1,0 +1,113 @@
+2025-11-06 14:32:17	Volatile base key present (no SetupProgress subkey).
+2025-11-06 14:32:27	Volatile base key present (no SetupProgress subkey).
+2025-11-06 14:33:11	===== Win11 24H2 upgrade script starting on IT-MJ06CXT4 =====
+2025-11-06 14:33:11	No AdminHold marker found. Proceeding with upgrade attempt.
+2025-11-06 14:33:12	MoSetup bypass key created (AllowUpgradesWithUnsupportedTPMOrCPU=1)
+2025-11-06 14:33:12	Pre-flight: clearing stale MoSetup\RegBackup (if present)...
+2025-11-06 14:33:12	Local ISO exists; skipping copy unless hash mismatch.
+2025-11-06 14:33:12	Pre-verify disk space: 103.56 GB free on C:
+2025-11-06 14:33:12	SKIPPING hash verification for existing ISO (testing mode). Treating existing ISO as valid.
+2025-11-06 14:33:12	Post-copy disk space check passed: 103.56 GB free on C:.
+2025-11-06 14:33:20	ISO mounted successfully at drive E: (ready for in-place upgrade).
+2025-11-06 14:33:20	Detected install.wim at E:\sources\install.wim
+2025-11-06 14:33:20	Config written to WSUS location: C:\Users\Default\AppData\Local\Microsoft\Windows\WSUS\SetupConfig.ini (InstallFrom=E:\sources\install.wim, ImageIndex=1)
+2025-11-06 14:33:20	Stopped service UsoSvc
+2025-11-06 14:33:21	Stopped service wuauserv
+2025-11-06 14:33:21	Stopped service BITS
+2025-11-06 14:33:22	Enabled backup/restore/take-ownership/security privileges.
+2025-11-06 14:33:22	Setting permissive (safe) ACLs on HKLM:\SYSTEM\Setup\MoSetup for Windows Setup�
+2025-11-06 14:33:22	MoSetup ACLs set (SYSTEM/Admins FullControl, deny ACEs removed).
+2025-11-06 14:33:22	Pre-creating MoSetup\RegBackup key with permissive ACLs for Setup360 mitigation...
+2025-11-06 14:33:22	RegBackup key pre-created successfully - Setup360 mitigation can now delete it.
+2025-11-06 14:33:22	Launching setup.exe (SetupConfig.ini will be auto-discovered from WSUS location)
+2025-11-06 14:33:22	setup.exe started (PID 7436). Watching for Panther...
+2025-11-06 14:33:27	Post-reboot marker created (script-owned): C:\DND\Win11_Upgrade\.upgrade_postreboot_24H2
+2025-11-06 14:33:32	Monitoring Setup via volatile key and process to determine reboot point...
+2025-11-06 14:33:32	Volatile base key present (no SetupProgress subkey).
+2025-11-06 14:33:42	Volatile base key present (no SetupProgress subkey).
+2025-11-06 14:33:52	Volatile base key present (no SetupProgress subkey).
+2025-11-06 14:34:02	Volatile base key present (no SetupProgress subkey).
+2025-11-06 14:34:12	Volatile base key present (no SetupProgress subkey).
+2025-11-06 14:34:22	Volatile base key present (no SetupProgress subkey).
+2025-11-06 14:34:32	Volatile base key present (no SetupProgress subkey).
+2025-11-06 14:34:42	Volatile base key present (no SetupProgress subkey).
+2025-11-06 14:34:52	Volatile base key present (no SetupProgress subkey).
+2025-11-06 14:35:02	Volatile base key present (no SetupProgress subkey).
+2025-11-06 14:35:12	Volatile base key present (no SetupProgress subkey).
+2025-11-06 14:35:22	Volatile base key present (no SetupProgress subkey).
+2025-11-06 14:35:32	Volatile base key present (no SetupProgress subkey).
+2025-11-06 14:35:42	Volatile base key present (no SetupProgress subkey).
+2025-11-06 14:35:52	Volatile base key present (no SetupProgress subkey).
+2025-11-06 14:36:02	Volatile base key present (no SetupProgress subkey).
+2025-11-06 14:36:12	Volatile base key present (no SetupProgress subkey).
+2025-11-06 14:36:22	Volatile base key present (no SetupProgress subkey).
+2025-11-06 14:36:32	Volatile base key present (no SetupProgress subkey).
+2025-11-06 14:36:42	Volatile base key present (no SetupProgress subkey).
+2025-11-06 14:36:52	Volatile base key present (no SetupProgress subkey).
+2025-11-06 14:37:02	Volatile base key present (no SetupProgress subkey).
+2025-11-06 14:37:13	Volatile base key present (no SetupProgress subkey).
+2025-11-06 14:37:23	Volatile base key present (no SetupProgress subkey).
+2025-11-06 14:37:33	Volatile base key present (no SetupProgress subkey).
+2025-11-06 14:37:43	Volatile base key present (no SetupProgress subkey).
+2025-11-06 14:37:53	Volatile base key present (no SetupProgress subkey).
+2025-11-06 14:38:03	Volatile base key present (no SetupProgress subkey).
+2025-11-06 14:38:13	Volatile base key present (no SetupProgress subkey).
+2025-11-06 14:38:23	Volatile base key present (no SetupProgress subkey).
+2025-11-06 14:38:33	Volatile base key present (no SetupProgress subkey).
+2025-11-06 14:38:43	Volatile base key present (no SetupProgress subkey).
+2025-11-06 14:38:53	Volatile base key present (no SetupProgress subkey).
+2025-11-06 14:39:03	Volatile base key present (no SetupProgress subkey).
+2025-11-06 14:39:13	Volatile base key present (no SetupProgress subkey).
+2025-11-06 14:39:23	Volatile base key present (no SetupProgress subkey).
+2025-11-06 14:39:33	Volatile base key present (no SetupProgress subkey).
+2025-11-06 14:39:43	Volatile base key present (no SetupProgress subkey).
+2025-11-06 14:39:53	Volatile base key present (no SetupProgress subkey).
+2025-11-06 14:40:03	Volatile base key present (no SetupProgress subkey).
+2025-11-06 14:40:13	Volatile base key present (no SetupProgress subkey).
+2025-11-06 14:40:23	Volatile base key present (no SetupProgress subkey).
+2025-11-06 14:40:33	Volatile base key present (no SetupProgress subkey).
+2025-11-06 14:40:43	Volatile base key present (no SetupProgress subkey).
+2025-11-06 14:40:53	Volatile base key present (no SetupProgress subkey).
+2025-11-06 14:41:03	Volatile base key present (no SetupProgress subkey).
+2025-11-06 14:41:13	Volatile base key present (no SetupProgress subkey).
+2025-11-06 14:41:23	Volatile base key present (no SetupProgress subkey).
+2025-11-06 14:41:33	Volatile base key present (no SetupProgress subkey).
+2025-11-06 14:41:43	Volatile base key present (no SetupProgress subkey).
+2025-11-06 14:41:53	Volatile base key present (no SetupProgress subkey).
+2025-11-06 14:42:03	Volatile base key present (no SetupProgress subkey).
+2025-11-06 14:42:13	Volatile base key present (no SetupProgress subkey).
+2025-11-06 14:42:23	Volatile base key present (no SetupProgress subkey).
+2025-11-06 14:42:33	Volatile base key present (no SetupProgress subkey).
+2025-11-06 14:42:43	Volatile base key present (no SetupProgress subkey).
+2025-11-06 14:42:54	Volatile base key present (no SetupProgress subkey).
+2025-11-06 14:43:04	Volatile base key present (no SetupProgress subkey).
+2025-11-06 14:43:14	Volatile base key present (no SetupProgress subkey).
+2025-11-06 14:43:24	Volatile base key present (no SetupProgress subkey).
+2025-11-06 14:43:34	Volatile base key present (no SetupProgress subkey).
+2025-11-06 14:43:44	Volatile base key present (no SetupProgress subkey).
+2025-11-06 14:43:54	Volatile base key present (no SetupProgress subkey).
+2025-11-06 14:44:04	Volatile base key present (no SetupProgress subkey).
+2025-11-06 14:44:14	Volatile base key present (no SetupProgress subkey).
+2025-11-06 14:44:25	Volatile base key present (no SetupProgress subkey).
+2025-11-06 14:44:35	Volatile base key present (no SetupProgress subkey).
+2025-11-06 14:44:45	Volatile base key present (no SetupProgress subkey).
+2025-11-06 14:44:55	Volatile base key present (no SetupProgress subkey).
+2025-11-06 14:45:05	Volatile base key present (no SetupProgress subkey).
+2025-11-06 14:45:15	Volatile base key present (no SetupProgress subkey).
+2025-11-06 14:45:25	Volatile base key present (no SetupProgress subkey).
+2025-11-06 14:45:35	Volatile base key present (no SetupProgress subkey).
+2025-11-06 14:45:45	Volatile base key present (no SetupProgress subkey).
+2025-11-06 14:45:55	Volatile base key present (no SetupProgress subkey).
+2025-11-06 14:46:05	Volatile base key present (no SetupProgress subkey).
+2025-11-06 14:46:15	Volatile base key present (no SetupProgress subkey).
+2025-11-06 14:46:25	Volatile base key present (no SetupProgress subkey).
+2025-11-06 14:46:35	Volatile base key present (no SetupProgress subkey).
+2025-11-06 14:46:45	Volatile base key present (no SetupProgress subkey).
+2025-11-06 14:46:55	Volatile base key present (no SetupProgress subkey).
+2025-11-06 14:47:05	Volatile base key present (no SetupProgress subkey).
+2025-11-06 14:47:15	Volatile base key present (no SetupProgress subkey).
+2025-11-06 14:47:25	Volatile base key present (no SetupProgress subkey).
+2025-11-06 14:47:35	Volatile base key present (no SetupProgress subkey).
+2025-11-06 14:47:45	Volatile base key present (no SetupProgress subkey).
+2025-11-06 14:47:55	Volatile base key present (no SetupProgress subkey).
+2025-11-06 14:48:05	Volatile base key present (no SetupProgress subkey).
